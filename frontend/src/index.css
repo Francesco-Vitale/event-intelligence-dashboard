@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #080a0f;
+  --bg-panel: #0d1017;
+  --bg-card: #131720;
+  --bg-card-hover: #1a2030;
+  --border: #1e2738;
+  --border-bright: #2a3550;
+  --text-primary: #e8edf5;
+  --text-secondary: #7a8ba8;
+  --text-muted: #404f68;
+  --accent-fire: #ff4d00;
+  --accent-fire-bright: #ff7340;
+  --accent-fire-glow: rgba(255, 77, 0, 0.3);
+  --accent-ember: #ff9500;
+  --accent-ember-dim: rgba(255, 149, 0, 0.15);
+  --accent-cool: #00c2ff;
+  --accent-cool-dim: rgba(0, 194, 255, 0.12);
+  --accent-high: #ff2244;
+  --accent-nominal: #ff8c00;
+  --accent-low: #ffcc00;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+/* MapLibre overrides */
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right {
+  display: none;
+}
+
+.maplibregl-popup-content {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 16px var(--accent-fire-glow) !important;
+  font-family: var(--font-display) !important;
+  color: var(--text-primary) !important;
+  max-width: 260px !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--border-bright) !important;
+  border-bottom-color: var(--border-bright) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--text-secondary) !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  padding: 6px 10px !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+@keyframes pulse-fire {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-slide-left { animation: slide-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-slide-right { animation: slide-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
