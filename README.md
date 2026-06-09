@@ -209,6 +209,11 @@ npm run dev   # proxies /api → localhost:8000
 
 ---
 
+## 📷 Screenshot
+<img width="956" height="503" alt="image" src="https://github.com/user-attachments/assets/c85e1045-332a-4c58-8fba-3d670728c6dc" />
+
+---
+
 ## 📄 License
 
 MIT — use freely, attribution appreciated.
